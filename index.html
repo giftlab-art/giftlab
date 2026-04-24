@@ -1,10 +1,223 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My First Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GiftLab — Where Every Gift Tells a Story</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Georgia', serif; background: #0a0a0a; color: #f5f0e8; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 4rem; background: #0a0a0a; border-bottom: 1px solid #c9a84c33; position: sticky; top: 0; z-index: 100; }
+  .logo { font-size: 1.6rem; color: #c9a84c; letter-spacing: 4px; font-weight: 400; }
+  .logo span { font-size: 0.65rem; display: block; color: #c9a84c99; letter-spacing: 6px; text-transform: uppercase; }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { color: #f5f0e8cc; text-decoration: none; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; font-family: Arial, sans-serif; transition: color 0.3s; }
+  nav ul a:hover { color: #c9a84c; }
+
+  .hero { min-height: 90vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4rem 2rem; background: linear-gradient(180deg, #0a0a0a 0%, #1a1408 100%); border-bottom: 1px solid #c9a84c22; }
+  .hero-tag { font-size: 0.75rem; letter-spacing: 5px; color: #c9a84c; text-transform: uppercase; font-family: Arial, sans-serif; margin-bottom: 1.5rem; }
+  .hero h1 { font-size: 3.5rem; color: #f5f0e8; font-weight: 400; line-height: 1.2; margin-bottom: 1rem; }
+  .hero h1 em { color: #c9a84c; font-style: italic; }
+  .hero p { font-size: 1.05rem; color: #f5f0e8aa; max-width: 500px; line-height: 1.8; margin-bottom: 2.5rem; font-family: Arial, sans-serif; }
+  .btn-gold { background: #c9a84c; color: #0a0a0a; padding: 0.85rem 2.5rem; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; border: none; cursor: pointer; font-family: Arial, sans-serif; font-weight: 600; transition: background 0.3s; text-decoration: none; display: inline-block; }
+  .btn-gold:hover { background: #e0bd6a; }
+  .btn-outline { background: transparent; color: #c9a84c; padding: 0.85rem 2.5rem; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; border: 1px solid #c9a84c; cursor: pointer; font-family: Arial, sans-serif; margin-left: 1rem; text-decoration: none; display: inline-block; transition: all 0.3s; }
+  .btn-outline:hover { background: #c9a84c22; }
+
+  .divider { text-align: center; padding: 3rem 0 1rem; }
+  .divider span { color: #c9a84c; letter-spacing: 8px; font-size: 0.7rem; text-transform: uppercase; font-family: Arial, sans-serif; }
+
+  .products { padding: 4rem; background: #0d0d0d; }
+  .section-title { text-align: center; margin-bottom: 3rem; }
+  .section-title h2 { font-size: 2rem; color: #f5f0e8; font-weight: 400; margin-bottom: 0.5rem; }
+  .section-title p { color: #f5f0e8aa; font-size: 0.9rem; font-family: Arial, sans-serif; letter-spacing: 1px; }
+  .gold-line { width: 60px; height: 1px; background: #c9a84c; margin: 1rem auto; }
+
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .product-card { background: #141414; border: 1px solid #c9a84c22; padding: 2rem 1.5rem; text-align: center; transition: border-color 0.3s, transform 0.3s; cursor: pointer; }
+  .product-card:hover { border-color: #c9a84c88; transform: translateY(-4px); }
+  .product-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .product-card h3 { font-size: 1rem; color: #f5f0e8; font-weight: 400; margin-bottom: 0.4rem; letter-spacing: 1px; }
+  .product-card p { font-size: 0.8rem; color: #f5f0e8aa; font-family: Arial, sans-serif; line-height: 1.6; margin-bottom: 1rem; }
+  .price-tag { font-size: 0.85rem; color: #c9a84c; font-family: Arial, sans-serif; letter-spacing: 1px; }
+
+  .about { padding: 5rem 4rem; background: #111; }
+  .about-inner { display: flex; gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .about-text h2 { font-size: 2rem; color: #f5f0e8; font-weight: 400; margin-bottom: 1rem; }
+  .about-text h2 em { color: #c9a84c; font-style: italic; }
+  .about-text p { color: #f5f0e8aa; font-family: Arial, sans-serif; line-height: 1.9; margin-bottom: 1rem; font-size: 0.95rem; }
+  .about-stats { display: flex; gap: 2rem; margin-top: 2rem; }
+  .stat { text-align: center; }
+  .stat strong { display: block; font-size: 1.8rem; color: #c9a84c; font-weight: 400; }
+  .stat span { font-size: 0.75rem; color: #f5f0e8aa; font-family: Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+
+  .order-section { background: #0a0a0a; padding: 4rem 2rem; text-align: center; border-top: 1px solid #c9a84c22; border-bottom: 1px solid #c9a84c22; }
+  .order-section h2 { font-size: 2rem; color: #f5f0e8; font-weight: 400; margin-bottom: 0.8rem; }
+  .order-section p { color: #f5f0e8aa; font-family: Arial, sans-serif; margin-bottom: 2rem; }
+  .btn-whatsapp { background: #25D366; color: white; padding: 1rem 3rem; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; border: none; cursor: pointer; font-family: Arial, sans-serif; font-weight: 600; text-decoration: none; display: inline-block; transition: background 0.3s; }
+  .btn-whatsapp:hover { background: #1ebe5d; }
+
+  .contact { padding: 5rem 4rem; background: #0d0d0d; }
+  .contact-inner { max-width: 700px; margin: 0 auto; }
+  .contact h2 { font-size: 2rem; color: #f5f0e8; font-weight: 400; margin-bottom: 0.5rem; text-align: center; }
+  .contact p.sub { color: #f5f0e8aa; font-family: Arial, sans-serif; text-align: center; margin-bottom: 2.5rem; }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label { display: block; font-size: 0.75rem; color: #c9a84c; letter-spacing: 2px; text-transform: uppercase; font-family: Arial, sans-serif; margin-bottom: 0.5rem; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; background: #141414; border: 1px solid #c9a84c33; color: #f5f0e8; padding: 0.85rem 1rem; font-family: Arial, sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.3s; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: #c9a84c88; }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: #141414; color: #f5f0e8; }
+  .submit-btn { width: 100%; padding: 1rem; background: #c9a84c; color: #0a0a0a; border: none; font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; font-family: Arial, sans-serif; font-weight: 700; cursor: pointer; transition: background 0.3s; }
+  .submit-btn:hover { background: #e0bd6a; }
+
+  footer { background: #060606; padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #c9a84c22; }
+  footer p { font-size: 0.8rem; color: #f5f0e8aa; font-family: Arial, sans-serif; }
+  footer span { color: #c9a84c; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { gap: 1rem; }
+    .hero h1 { font-size: 2.2rem; }
+    .products, .about, .contact { padding: 3rem 1.5rem; }
+    .about-inner { flex-direction: column; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
 </head>
 <body>
-  <h1>Hello World</h1>
-  <p>Meri first website hai 😊</p>
+
+<nav>
+  <div class="logo">
+    GiftLab
+    <span>✦ Where Every Gift Tells a Story</span>
+  </div>
+  <ul>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <p class="hero-tag">✦ Handcrafted with Love ✦</p>
+  <h1>Gifts That Speak<br>When Words <em>Fail</em></h1>
+  <p>Discover our exclusive collection of luxury jewelry, candles, mugs, hair accessories & curated gift boxes — crafted for every special moment.</p>
+  <div>
+    <a href="#products" class="btn-gold">Explore Collection</a>
+    <a href="#contact" class="btn-outline">Custom Order</a>
+  </div>
+</section>
+
+<div class="divider"><span>— Our Collections —</span></div>
+
+<section class="products" id="products">
+  <div class="section-title">
+    <h2>Luxury Gift Collections</h2>
+    <div class="gold-line"></div>
+    <p>Each piece crafted with care, wrapped with love</p>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <span class="product-icon">💍</span>
+      <h3>Jewelry</h3>
+      <p>Elegant rings, necklaces & bracelets for every occasion</p>
+      <span class="price-tag">Starting from PKR 499</span>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">🪮</span>
+      <h3>Hair Claws</h3>
+      <p>Stylish & trendy hair accessories for every look</p>
+      <span class="price-tag">Starting from PKR 100</span>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">🕯️</span>
+      <h3>Candles</h3>
+      <p>Hand-poured luxury candles with calming fragrances</p>
+      <span class="price-tag">Starting from PKR 349</span>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">☕</span>
+      <h3>Mugs</h3>
+      <p>Custom printed mugs — perfect for gifting someone special</p>
+      <span class="price-tag">Starting from PKR 500</span>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">🎁</span>
+      <h3>Gift Boxes</h3>
+      <p>Curated luxury gift boxes for birthdays, weddings & more</p>
+      <span class="price-tag">Starting from PKR 799</span>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <h2>Crafted with <em>Passion</em>,<br>Delivered with Love</h2>
+      <p>At GiftLab, we believe every gift carries a story. From our handpicked jewelry to our custom gift boxes, each product is carefully curated to make your loved ones feel truly special.</p>
+      <p>Based in Pakistan, we bring luxury gifting to your doorstep — whether it's a birthday, wedding, anniversary, or just because.</p>
+      <div class="about-stats">
+        <div class="stat"><strong>500+</strong><span>Happy Customers</span></div>
+        <div class="stat"><strong>5+</strong><span>Collections</span></div>
+        <div class="stat"><strong>100%</strong><span>Handcrafted</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="order-section">
+  <h2>Ready to Order? 🎁</h2>
+  <p>Message us on WhatsApp for custom orders, bulk orders or any queries!</p>
+  <a href="#contact" class="btn-whatsapp">💬 Place Your Order</a>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <h2>Get In Touch</h2>
+    <div class="gold-line"></div>
+    <p class="sub">Have a custom order or question? We'd love to hear from you.</p>
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" placeholder="Enter your name">
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="Enter your email">
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="Enter your phone number">
+    </div>
+    <div class="form-group">
+      <label>Product Interest</label>
+      <select>
+        <option value="">Select a product</option>
+        <option>Jewelry</option>
+        <option>Hair Claws</option>
+        <option>Candles</option>
+        <option>Mugs</option>
+        <option>Gift Boxes</option>
+        <option>Jewelry + Hair Claws Combo</option>
+        <option>Candles + Mugs Combo</option>
+        <option>Complete Gift Box (All Items)</option>
+        <option>Custom Gift Box</option>
+        <option>Bulk Order</option>
+        <option>Other / Not Sure</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Tell us about your order, occasion, budget or any special request..."></textarea>
+    </div>
+    <button class="submit-btn">Send Message ✦</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <span>GiftLab</span> — All Rights Reserved</p>
+  <p>Made with <span>♥</span> in Pakistan</p>
+</footer>
+
 </body>
 </html>
